@@ -1,0 +1,57 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# init-herdr: one-time setup before the services start
+# Persistent home, herdr agent skill links, SSH keys, and the herdr-core server.
+# ==============================================================================
+
+declare home=/data/home
+declare ssh_dir=/data/ssh
+declare keys
+
+# Persistent home for root: herdr config, sessions and shell history.
+# Writing HOME here passes it to every later with-contenv script.
+mkdir -p "${home}"
+export HOME="${home}"
+printf '%s' "${home}" >/var/run/s6/container_environment/HOME
+# herdr panes start $SHELL; without it they fall back to /bin/sh (BusyBox ash).
+printf '%s' /bin/bash >/var/run/s6/container_environment/SHELL
+
+# herdr agent skill: link it where coding agents look for user skills.
+# A real directory there (for example a user-edited copy) is left alone.
+for skills_dir in "${home}/.claude/skills" "${home}/.agents/skills"; do
+  mkdir -p "${skills_dir}"
+  if [[ -L "${skills_dir}/herdr" || ! -e "${skills_dir}/herdr" ]]; then
+    ln -sfn /usr/share/herdr/skills/herdr "${skills_dir}/herdr"
+  else
+    bashio::log.info "Keeping existing ${skills_dir}/herdr"
+  fi
+done
+
+# SSH: host keys persist across restarts; authorized keys come from options
+mkdir -p "${ssh_dir}"
+chmod 700 "${ssh_dir}"
+for type in ed25519 rsa; do
+  if [[ ! -f "${ssh_dir}/ssh_host_${type}_key" ]]; then
+    bashio::log.info "Generating SSH host key: ${type}"
+    ssh-keygen -q -t "${type}" -N "" -f "${ssh_dir}/ssh_host_${type}_key"
+  fi
+done
+
+: >"${ssh_dir}/authorized_keys"
+chmod 600 "${ssh_dir}/authorized_keys"
+if bashio::config.has_value 'authorized_keys'; then
+  keys=$(bashio::config 'authorized_keys')
+  printf '%s\n' "${keys}" >"${ssh_dir}/authorized_keys"
+else
+  bashio::log.warning "No authorized_keys set: SSH accepts no logins."
+  bashio::log.warning "Use the web terminal, or add a public key and restart."
+fi
+
+# herdr-core: with no systemd user manager the core ends with the process that
+# started it. Its server forks, so start it here, where s6 adopts it for the
+# lifetime of the app.
+bashio::log.info "Starting herdr-core..."
+if ! hc server start; then
+  bashio::log.warning "herdr-core did not start; hc starts it on first use."
+fi

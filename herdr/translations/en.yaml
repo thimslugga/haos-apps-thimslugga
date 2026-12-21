@@ -1,0 +1,9 @@
+---
+configuration:
+  authorized_keys:
+    name: Authorized SSH keys
+    description: >-
+      Public keys allowed to log in over SSH as root. With no keys, SSH
+      accepts no logins. Password login is always disabled.
+network:
+  22/tcp: SSH (key authentication only)

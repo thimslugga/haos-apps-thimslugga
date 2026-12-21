@@ -1,0 +1,12 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# Stop the app when this service crashes, so the Supervisor watchdog sees it.
+# A clean exit or a signal is left to s6.
+# ==============================================================================
+
+if [[ "${1}" -ne 0 ]] && [[ "${1}" -ne 256 ]]; then
+  bashio::log.warning "Halt app with exit code ${1}"
+  echo "${1}" >/run/s6-linux-init-container-results/exitcode
+  exec /run/s6/basedir/bin/halt
+fi

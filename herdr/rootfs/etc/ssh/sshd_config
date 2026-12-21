@@ -1,0 +1,17 @@
+# sshd_config - herdr haOS add-on
+# Key authentication only. Keys come from the add-on option `authorized_keys`.
+
+Port 22
+HostKey /data/ssh/ssh_host_ed25519_key
+HostKey /data/ssh/ssh_host_rsa_key
+
+PermitRootLogin prohibit-password
+PubkeyAuthentication yes
+AuthorizedKeysFile /data/ssh/authorized_keys
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+
+AllowTcpForwarding no
+X11Forwarding no
+PrintMotd no
