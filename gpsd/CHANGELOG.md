@@ -16,9 +16,9 @@
   Supervisor 2026.04 and later.
 - gpsd runs as an s6-overlay service; the app stops if gpsd crashes, so the
   watchdog can restart it.
-- Default `gpsd_options` is now `-n`; the old default included `-G` (already
-  set by the app) and debug logging (`-D 2`). Saved options are kept.
-- `gpsd_options` is optional.
+- gpsd always runs with `-n` (poll without waiting for a client).
+  `gpsd_options` is optional, with no default; the old default repeated `-G`
+  and turned on debug logging (`-D 2`).
 - Option labels and descriptions in `translations/en.yaml`, and documentation
   in `DOCS.md`.
 

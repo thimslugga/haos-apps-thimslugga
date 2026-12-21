@@ -11,7 +11,7 @@ configuration:
   gpsd_options:
     name: Extra gpsd options
     description: >-
-      Additional gpsd command-line flags, for example -n to poll the receiver
-      before a client connects. The app always sets -N -G -S 2947 -b -s.
+      Additional gpsd command-line flags, for example -D 2 for debug logging.
+      The app always sets -N -G -S 2947 -b -n -s.
 network:
   2947/tcp: gpsd TCP port

@@ -18,16 +18,16 @@ port `2947`, for the Home Assistant GPSD integration or any gpsd client.
   `/dev/serial/by-id/usb-u-blox_AG_-_www.u-blox.com_u-blox_7_-_GPS_GNSS_Receiver-if00`.
 - `baud`: serial speed of the receiver, from `1200` to `921600`. Most USB
   receivers use `9600`.
-- `gpsd_options` (optional): extra `gpsd` flags. The default, `-n`, makes gpsd
-  poll the receiver before a client connects. The app always runs gpsd with
-  `-N -G -S 2947 -b -s <baud>`, so do not repeat those.
+- `gpsd_options` (optional): extra `gpsd` flags, for example `-D 2` for debug
+  logging. The app always runs gpsd with `-N -G -S 2947 -b -n -s <baud>`, so do
+  not repeat those. `-n` makes gpsd poll the receiver before a client
+  connects, so a fix is ready when Home Assistant asks.
 
 Example options:
 
 ```yaml
 device: /dev/serial/by-id/usb-u-blox_AG_-_www.u-blox.com_u-blox_7_-_GPS_GNSS_Receiver-if00
 baud: 9600
-gpsd_options: "-n"
 ```
 
 ## Home Assistant integration

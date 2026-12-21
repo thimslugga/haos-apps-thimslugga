@@ -16,7 +16,6 @@ watchdog: "tcp://[HOST]:[PORT:2947]"
 options:
   device: null
   baud: 9600
-  gpsd_options: "-n"
 schema:
   device: "device(subsystem=tty)"
   baud: "int(1200,921600)"

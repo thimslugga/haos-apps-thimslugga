@@ -25,5 +25,6 @@ bashio::log.info "  Options: ${extra_options[*]:-none}"
 #   -G  Listen on all interfaces, so Home Assistant can connect
 #   -S  TCP port
 #   -b  Read-only: never write to the GPS device
+#   -n  Poll the receiver without waiting for a client, so a fix is ready
 #   -s  Baud rate
-exec gpsd -N -G -S 2947 -b -s "${baud}" "${extra_options[@]}" "${device}"
+exec gpsd -N -G -S 2947 -b -n -s "${baud}" "${extra_options[@]}" "${device}"
