@@ -1,0 +1,22 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# init-gpsd: check the GPS device and set its baud rate before gpsd starts
+# ==============================================================================
+
+declare device
+declare baud
+
+device=$(bashio::config 'device')
+baud=$(bashio::config 'baud')
+
+if [[ ! -e "${device}" ]]; then
+  bashio::log.fatal "GPS device not found: ${device}"
+  bashio::log.fatal "Check that the receiver is plugged in, then select it again"
+  bashio::log.fatal "on the Configuration tab."
+  bashio::exit.nok
+fi
+
+if ! stty -F "${device}" "${baud}" raw -echo; then
+  bashio::log.warning "Unable to set ${device} to ${baud} baud; gpsd will try."
+fi

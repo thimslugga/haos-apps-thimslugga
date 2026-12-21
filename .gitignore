@@ -1,1 +1,4 @@
 .DS_Store
+
+# Agent task ledger (local notes, not project files)
+.agents/facts.md

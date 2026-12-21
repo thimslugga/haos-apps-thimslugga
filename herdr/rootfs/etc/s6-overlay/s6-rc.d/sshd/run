@@ -1,0 +1,8 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# sshd: key-only SSH (keys from the authorized_keys option)
+# ==============================================================================
+
+bashio::log.info "Starting sshd..."
+exec /usr/sbin/sshd -D -e

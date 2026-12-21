@@ -1,0 +1,29 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# gpsd: serve the GPS receiver on TCP port 2947
+# ==============================================================================
+
+declare device
+declare baud
+declare gpsd_options
+declare -a extra_options=()
+
+device=$(bashio::config 'device')
+baud=$(bashio::config 'baud')
+if bashio::config.has_value 'gpsd_options'; then
+  gpsd_options=$(bashio::config 'gpsd_options')
+  read -r -a extra_options <<<"${gpsd_options}"
+fi
+
+bashio::log.info "Starting gpsd..."
+bashio::log.info "  Device:  ${device}"
+bashio::log.info "  Baud:    ${baud}"
+bashio::log.info "  Options: ${extra_options[*]:-none}"
+
+#   -N  Stay in the foreground, so s6 supervises gpsd itself
+#   -G  Listen on all interfaces, so Home Assistant can connect
+#   -S  TCP port
+#   -b  Read-only: never write to the GPS device
+#   -s  Baud rate
+exec gpsd -N -G -S 2947 -b -s "${baud}" "${extra_options[@]}" "${device}"

@@ -1,0 +1,13 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# ttyd: web terminal that runs herdr. It listens on loopback only; nginx
+# serves it to Home Assistant ingress.
+# ==============================================================================
+
+bashio::log.info "Starting ttyd..."
+
+#   -W  Allow input (ttyd is read-only by default)
+#   -i  Listen on the loopback interface only
+#   -p  Port that nginx proxies to
+exec ttyd -W -i lo -p 7682 herdr

@@ -1,13 +1,9 @@
-ARG BUILD_FROM
+ARG BUILD_FROM=ghcr.io/home-assistant/base:3.24
 FROM ${BUILD_FROM}
 
-# Install gpsd
+# gpsd, plus its clients (gpspipe, cgps) for troubleshooting from a shell
 RUN \
   apk add --no-cache gpsd gpsd-clients
 
-# Copy entrypoint
-COPY run.sh /
-
-RUN chmod a+x /run.sh
-
-CMD [ "/run.sh" ]
+# s6-overlay services (init-gpsd, gpsd)
+COPY rootfs /

@@ -1,0 +1,10 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# herdr-server: the persistent herdr session. Starting it here, with the
+# container environment, gives every pane SUPERVISOR_TOKEN for the ha CLI,
+# whether the first client attaches from the web terminal or over SSH.
+# ==============================================================================
+
+bashio::log.info "Starting herdr server..."
+exec herdr server

@@ -1,0 +1,9 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# nginx: ingress endpoint on port 7681. Accepts only the Supervisor
+# (172.30.32.2) and proxies to ttyd.
+# ==============================================================================
+
+bashio::log.info "Starting nginx for ingress..."
+exec nginx -g "daemon off;"
