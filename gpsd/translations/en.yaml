@@ -1,0 +1,17 @@
+---
+configuration:
+  device:
+    name: GPS device
+    description: >-
+      The serial port of the GPS receiver. Prefer a /dev/serial/by-id/ path,
+      which stays the same across reboots.
+  baud:
+    name: Baud rate
+    description: Serial speed of the receiver. Most USB receivers use 9600.
+  gpsd_options:
+    name: Extra gpsd options
+    description: >-
+      Additional gpsd command-line flags, for example -n to poll the receiver
+      before a client connects. The app always sets -N -G -S 2947 -b -s.
+network:
+  2947/tcp: gpsd TCP port
