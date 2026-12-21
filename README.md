@@ -3,6 +3,7 @@
 ## Apps / Add-ons
 
 - `gpsd`: Runs `gpsd` service for a USB serial GPS device and exposes it on TCP port `2947`.
+- `herdr`: Runs the `herdr` terminal workspace manager for coding agents, reachable over SSH and an ingress web terminal.
 
 ## Add to Home Assistant
 
