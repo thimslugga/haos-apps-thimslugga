@@ -1,0 +1,22 @@
+---
+# ls-lint: file and directory naming (https://ls-lint.org). Run: `ls-lint`
+ls:
+  .dir: kebab-case
+  .md: SCREAMING_SNAKE_CASE | kebab-case
+  .yaml: kebab-case
+  .yml: kebab-case
+  .sh: kebab-case
+  .json: kebab-case
+  .toml: kebab-case
+  .py: snake_case
+
+ignore:
+  - .git
+  - .agents
+  - .claude
+  - .ryl_cache
+  - .rumdl_cache
+  - .ruff_cache
+  - .venv
+  # Container paths whose names s6-overlay fixes (s6-rc.d, dependencies.d)
+  - "*/rootfs"
